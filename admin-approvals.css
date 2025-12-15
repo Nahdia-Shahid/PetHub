@@ -1,0 +1,131 @@
+/* =========================================
+   ADMIN APPROVALS TABLE STYLES
+   ========================================= */
+
+/* Overriding default widget card padding for full-width table */
+.widget-card {
+    padding: 0;
+}
+
+/* Table Style */
+.admin-approval-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+    font-size: 14px;
+}
+
+.admin-approval-table th, .admin-approval-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border: none;
+}
+
+.admin-approval-table thead {
+    background-color: #F8FAFC; /* Light background for header */
+    color: #333;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+.admin-approval-table tbody tr {
+    background-color: white;
+    border-bottom: 1px solid #F0F4F8;
+    transition: 0.2s;
+}
+
+.admin-approval-table tbody tr:hover {
+    background-color: #F0FDFA; /* Light Teal Hover */
+}
+
+/* Status Colors */
+.status-pending { color: #FF7F50; font-weight: 600; } /* Orange */
+.status-approve { color: #4ADE80; font-weight: 600; } /* Green */
+
+/* Type Colors */
+.type-pet { color: var(--primary-color); font-weight: 600; }
+.type-adoption { color: #FF7F50; font-weight: 600; }
+.type-user { color: #333; font-weight: 600; }
+
+/* Action Buttons */
+.btn-approve-action {
+    background-color: #4ADE80; /* Approve - Green */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-reject-action {
+    background-color: #FFEBEE;
+    color: #FF5252;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.btn-approve-action:hover { background-color: #2ECC71; }
+.btn-reject-action:hover { background-color: #FF5252; color: white; }
+
+/* Load More Button */
+.load-more-btn {
+    width: 100%;
+    background: none;
+    border: 1px solid #eee;
+    color: #888;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* --- RESPONSIVE TABLE FIX --- */
+
+@media (max-width: 768px) {
+    .admin-approval-table, .admin-approval-table thead, .admin-approval-table tbody, .admin-approval-table th, .admin-approval-table td, .admin-approval-table tr {
+        display: block;
+    }
+    
+    .admin-approval-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    
+    .admin-approval-table td {
+        border: none;
+        position: relative;
+        padding-left: 45%;
+        text-align: right;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .admin-approval-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: 700;
+        color: #555;
+        text-align: left;
+    }
+
+    /* Column Headers for Mobile */
+    .admin-approval-table td:nth-of-type(1):before { content: "Request ID"; }
+    .admin-approval-table td:nth-of-type(2):before { content: "Type"; }
+    .admin-approval-table td:nth-of-type(3):before { content: "Subject"; }
+    .admin-approval-table td:nth-of-type(4):before { content: "Submitted By"; }
+    .admin-approval-table td:nth-of-type(5):before { content: "Date"; }
+    .admin-approval-table td:nth-of-type(6):before { content: "Action"; }
+    
+    .btn-approve-action, .btn-reject-action {
+        width: 48%;
+        margin-top: 5px;
+    }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Health Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="health.css">
+      <!-- <link rel="stylesheet" href="logout.css"> -->
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+        </div>
+    </div> -->
+
+    <div class="sidebar-overlay"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="mobile-close-btn" id="closeSidebarBtn">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="#" class="active"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+                <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                 <li><a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="sidebar-logout">
+              <a href="#" onclick="openLogoutModal()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="welcome-msg">
+                    <h1>Health Calculators 🧮</h1>
+                    <p>Monitor your pet's health and nutrition needs.</p>
+                </div>
+                
+                <div class="top-actions">
+                    <div class="profile-pic">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="tools-grid">
+                
+                <div class="tool-card fade-in-up">
+                    <div class="tool-header">
+                        <div class="icon-circle orange"><i class="fa-solid fa-weight-scale"></i></div>
+                        <h3>Pet BMI Calculator</h3>
+                        <p>Check if your pet is underweight or overweight.</p>
+                    </div>
+                    
+                    <form id="bmiForm" onsubmit="calculateBMI(event)">
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="petWeight" placeholder="e.g. 15" required step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Height/Length (cm)</label>
+                            <input type="number" id="petHeight" placeholder="e.g. 50" required step="0.1">
+                        </div>
+                        <button type="submit" class="calc-btn orange-btn">Calculate BMI</button>
+                    </form>
+
+                    <div id="bmiResult" class="result-box" style="display: none;">
+                        <h4>Your Pet's BMI: <span id="bmiValue">0</span></h4>
+                        <p id="bmiStatus" class="status-text">Normal</p>
+                    </div>
+                </div>
+
+                <div class="tool-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="tool-header">
+                        <div class="icon-circle teal"><i class="fa-solid fa-bowl-food"></i></div>
+                        <h3>Calorie Needs</h3>
+                        <p>Estimate daily calories based on weight.</p>
+                    </div>
+                    
+                    <form id="calorieForm" onsubmit="calculateCalories(event)">
+                        <div class="form-group">
+                            <label>Pet Type</label>
+                            <select id="calPetType">
+                                <option value="dog">Dog</option>
+                                <option value="cat">Cat</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="calWeight" placeholder="e.g. 10" required step="0.1">
+                        </div>
+                        <button type="submit" class="calc-btn teal-btn">Calculate Calories</button>
+                    </form>
+
+                    <div id="calResult" class="result-box" style="display: none;">
+                        <h4>Daily Requirement:</h4>
+                        <p class="big-number"><span id="calValue">0</span> kcal</p>
+                        <p class="note">*Estimate based on resting energy.</p>
+                    </div>
+                </div>
+                
+
+            </div>
+            
+
+        </main>
+    </div>
+
+    <script>
+        // --- 1. BMI LOGIC ---
+        function calculateBMI(e) {
+            e.preventDefault();
+            const weight = parseFloat(document.getElementById('petWeight').value);
+            const height = parseFloat(document.getElementById('petHeight').value) / 100; // convert cm to m
+            
+            if(weight > 0 && height > 0) {
+                const bmi = (weight / (height * height)).toFixed(1);
+                const resultBox = document.getElementById('bmiResult');
+                const valueSpan = document.getElementById('bmiValue');
+                const statusSpan = document.getElementById('bmiStatus');
+
+                valueSpan.innerText = bmi;
+                resultBox.style.display = 'block';
+
+                // Simple Logic for Demo
+                if(bmi < 15) {
+                    statusSpan.innerText = "Underweight";
+                    statusSpan.style.color = "#FFB74D";
+                } else if (bmi >= 15 && bmi <= 25) {
+                    statusSpan.innerText = "Healthy Weight";
+                    statusSpan.style.color = "#4ADE80";
+                } else {
+                    statusSpan.innerText = "Overweight";
+                    statusSpan.style.color = "#FF5252";
+                }
+            }
+        }
+
+        // --- 2. CALORIE LOGIC ---
+        function calculateCalories(e) {
+            e.preventDefault();
+            const weight = parseFloat(document.getElementById('calWeight').value);
+            // Formula: 70 * (weight ^ 0.75)
+            if(weight > 0) {
+                const calories = Math.round(70 * Math.pow(weight, 0.75));
+                
+                document.getElementById('calValue').innerText = calories;
+                document.getElementById('calResult').style.display = 'block';
+            }
+        }
+
+        // --- 3. SIDEBAR LOGIC (Standard) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const menuBtn = document.querySelector('.menu-btn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+            const allLinks = document.querySelectorAll('.sidebar a');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('active');
+                if(overlay) overlay.classList.toggle('active');
+            }
+            function closeMenu() {
+                sidebar.classList.remove('active');
+                if(overlay) overlay.classList.remove('active');
+            }
+
+            if(menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+            if(closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if(overlay) overlay.addEventListener('click', closeMenu);
+            allLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+            // Swipe Logic
+            let startX = 0;
+            document.addEventListener('touchstart', e => startX = e.changedTouches[0].screenX);
+            document.addEventListener('touchend', e => {
+                if (startX - e.changedTouches[0].screenX > 50) closeMenu();
+            });
+        });
+
+        
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* =========================================
+   ADMIN PANEL STYLES (Dark Theme Overrides)
+   ========================================= */
+
+/* Main Colors and Background */
+.dashboard-container.admin-theme {
+    background-color: #F0F4F8; /* Light BG for main content area */
+}
+
+.sidebar {
+    background: #1E293B; /* Dark Sidebar Background */
+    color: #E2E8F0; /* Light text for dark mode */
+}
+
+/* Sidebar Links (Overrides Dashboard Light Theme) */
+.sidebar-logo span { 
+    color: var(--primary-color) !important; /* Teal accent on PetHub text */
+}
+
+.sidebar-logo h2 { 
+    color: #E2E8F0 !important; /* Logo text color fix */
+    font-weight: 700;
+}
+
+.sidebar-menu a {
+    color: #CBD5E1;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 201, 189, 0.3);
+}
+
+.sidebar-logout a {
+    color: #FF5252; /* Red logout button text */
+    background: none;
+}
+
+/* Top Bar and Content Area */
+.main-content {
+    background: #F0F4F8; 
+}
+
+.top-bar {
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 20px;
+}
+
+.welcome-msg h1 { color: #333; }
+.welcome-msg p { color: #555; }
+
+/* Admin Specific Stats Cards */
+.admin-card {
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #333;
+    padding: 20px;
+}
+
+.admin-card .stat-info h3 { color: #888; }
+
+.admin-card.red-bg .stat-icon {
+    background: linear-gradient(135deg, #FF5252, #B71C1C); /* Red gradient for notification icon */
+}
+
+/* --- TABLE STYLING (For Approval Requests) --- */
+.widget-card {
+    background: white;
+    padding: 0; /* Remove default padding for table container */
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.approval-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+    font-size: 14px;
+}
+
+.approval-table thead {
+    background-color: #F8FAFC;
+    color: #333;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+.approval-table th, .approval-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border: none;
+}
+
+.approval-table tbody tr {
+    background-color: white;
+    border-bottom: 1px solid #F0F4F8;
+    transition: 0.2s;
+}
+
+.approval-table tbody tr:hover {
+    background-color: #F0FDFA; /* Light Teal Hover */
+}
+
+/* Status Badges */
+.status-pending { color: #FF7F50; font-weight: 600; }
+.status-approve { color: #4ADE80; font-weight: 600; }
+
+/* Action Buttons */
+.btn-approve {
+    background-color: #00C9BD;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-approve:hover { background-color: #00A39C; }
+
+.btn-view {
+    background-color: #F0FDFA;
+    color: #00C9BD;
+    border: 1px solid #00C9BD;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Mobile Table Adjustments */
+@media (max-width: 768px) {
+    .approval-table, .approval-table thead, .approval-table tbody, .approval-table th, .approval-table td, .approval-table tr {
+        display: block;
+    }
+    
+    .approval-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    
+    .approval-table td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .approval-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: 700;
+        color: #555;
+    }
+
+    /* Column Headers for Mobile */
+    .approval-table td:nth-of-type(1):before { content: "Pet Name"; }
+    .approval-table td:nth-of-type(2):before { content: "Applicant"; }
+    .approval-table td:nth-of-type(3):before { content: "Date"; }
+    .approval-table td:nth-of-type(4):before { content: "Status"; }
+    .approval-table td:nth-of-type(5):before { content: "Action"; }
+    
+    .btn-approve, .btn-view {
+        width: 100%;
+        margin-top: 5px;
+    }
+}

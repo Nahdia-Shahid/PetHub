@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="logout.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        
+       <aside class="sidebar">
+       <div class="mobile-close-btn" onclick="closeSidebar()">
+    <i class="fa-solid fa-circle-chevron-left"></i>
+</div>
+            
+            <div class="mobile-close-btn" onclick="closeSidebar()">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+                <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"class="active"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                 <li><a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="sidebar-logout">
+               <a href="#" onclick="openLogoutModal()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+</div>
+                <div class="welcome-msg">
+                    <h1>Settings ⚙️</h1>
+                    <p>Manage your account preferences and profile.</p>
+                </div>
+            </header>
+
+            <div class="settings-grid">
+                
+                <div class="settings-card fade-in-up" style="animation-delay: 0.1s;">
+                    <h3>Edit Profile</h3>
+                    <form class="settings-form">
+                        <div class="profile-upload">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="User">
+                            <button type="button" class="upload-btn">Change Photo</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="Alex Chen">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" value="alex@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" value="+1 234 567 890">
+                        </div>
+                        <button class="save-btn" onclick="showSuccess(event)">Save Changes</button>
+                    </form>
+                </div>
+
+                <div class="settings-card fade-in-up" style="animation-delay: 0.2s;">
+                    <h3>Security & Notifications</h3>
+                    
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" placeholder="********">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" placeholder="********">
+                        </div>
+                        <button class="save-btn outline" onclick="showSuccess(event)">Update Password</button>
+                    </form>
+
+                    <hr class="divider">
+
+                    <div class="toggle-group">
+                        <div class="toggle-text">
+                            <h4>Email Notifications</h4>
+                            <p>Receive updates about appointments.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group">
+                        <div class="toggle-text">
+                            <h4>Dark Mode</h4>
+                            <p>Switch to dark theme (Coming Soon).</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card fade-in-up" style="animation-delay: 0.3s;">
+                    <h3>App Preferences</h3>
+                    
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select>
+                                <option>English (US)</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                                <option>Urdu</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weight Unit</label>
+                            <select>
+                                <option>Kilograms (kg)</option>
+                                <option>Pounds (lbs)</option>
+                            </select>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div class="danger-zone">
+                            <h4 style="color: #FF5252; margin-bottom: 5px;">Delete Account</h4>
+                            <p style="font-size: 12px; color: #888; margin-bottom: 15px;">
+                                Once you delete your account, there is no going back. Please be certain.
+                            </p>
+                            <button type="button" class="btn-danger" onclick="alert('Are you sure? This action cannot be undone.')">
+                                Delete My Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-card" style="text-align: center;">
+            <div class="success-icon-container">
+                <i class="fa-solid fa-circle-check" style="font-size: 60px; color: #4ADE80;"></i>
+            </div>
+            <h2 style="margin-top: 15px; color: #333;">Saved Successfully! ✅</h2>
+            <p style="color: #666; margin-top: 5px;">Your changes have been updated.</p>
+        </div>
+    </div>
+
+    <script>
+        function showSuccess(e) {
+            e.preventDefault(); 
+            const modal = document.getElementById('successModal');
+            
+            // Show Modal
+            modal.style.display = 'flex';
+
+            // Hide after 2 seconds
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 2000);
+        }
+    </script>
+ <script>
+        
+        window.toggleSidebar = function() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+        }
+
+        
+        window.closeSidebar = function() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+
+        // 3. Auto-Close on Links
+        document.addEventListener("DOMContentLoaded", function() {
+            const links = document.querySelectorAll(".sidebar a");
+            
+            links.forEach(link => {
+                link.addEventListener("click", () => {
+                    closeSidebar(); 
+                });
+            });
+        });
+
+    
+function openLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'flex';
+}
+
+function closeLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'none';
+}
+
+
+const logoutModal = document.getElementById('logoutModal');
+if (logoutModal) {
+    window.addEventListener('click', (e) => {
+        if (e.target === logoutModal) {
+            closeLogoutModal();
+        }
+    });
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - About Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="aboutus.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar-overlay"></div>
+
+    <header>
+        <div class="logo">
+            <img src="website logo.png" alt="PetHub Logo" class="logo-img">
+            <span>PetHub</span>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="mypets.html">My Pets</a></li>
+                <li><a href="foster.html"> Foster</a></li>
+                <li><a href="aboutus.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin.html" class="admin-link">Admin</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="login.html" class="login-btn">Log In</a>
+            <a href="signup.html" class="register-btn">Register</a>
+        </div>
+    </header>
+
+    <main class="about-main">
+        <div class="about-section-container">
+            
+            <h1 class="main-heading fade-in-up">About Pet Hub 🐾</h1>
+            <p class="tagline fade-in-up">Your dedicated resource for pet care and adoption services.</p>
+
+            <div class="info-card mission-card fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-icon"><i class="fa-solid fa-house-chimney-heart"></i></div>
+                <div class="card-content">
+                    <h2>Our Mission</h2>
+                    <p>To build a dynamic, full-stack website serving as a central resource for pet care, adoption, and local services. We aim to connect local pet owners with essential resources and provide an up-to-date database of adoptable pets, which is often difficult to find.</p>
+                </div>
+            </div>
+
+            <div class="info-card audience-card fade-in-up" style="animation-delay: 0.4s;">
+                <div class="card-icon"><i class="fa-solid fa-user-group"></i></div>
+                <div class="card-content">
+                    <h2>Target Audience</h2>
+                    <p>Our platform is dedicated to local pet owners, potential adopters looking for a new family member, and pet service providers offering essential care.</p>
+                </div>
+            </div>
+
+            <div class="tech-grid fade-in-up" style="animation-delay: 0.6s;">
+                <h3>Core Technologies</h3>
+                <div class="tech-item">
+                    <i class="fa-brands fa-html5"></i>
+                    <p>Frontend: HTML5, CSS3, JavaScript</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fa-solid fa-server"></i>
+                    <p>Backend: PHP & MySQL (Future Implementation)</p>
+                </div>
+            </div>
+
+            <div class="team-section fade-in-up" style="animation-delay: 0.8s;">
+                <h3>The Development Team</h3>
+                <div class="team-member">
+                    <h4>Nimra Shehzadi</h4>
+                    <p>Project Lead, UI/UX Designer & Frontend</p>
+                </div>
+                <div class="team-member">
+                    <h4>Nahdia Shahid</h4>
+                    <p>Backend (PHP) & JavaScript Developer</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col"><h3>PetHub</h3><p>Making pets happy, one paw at a time.</p></div>
+            <div class="footer-col"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="adoption.html">Adoption</a></li><li><a href="care.html">Care Tips</a></li><li><a href="admin.html">Admin Panel</a></li></ul></div>
+            <div class="footer-col"><h3>Contact Us</h3><p><i class="fa-solid fa-envelope"></i> help@pethub.com</p><p><i class="fa-solid fa-phone"></i> +1 234 567 890</p></div>
+            <div class="footer-col newsletter-col"><h3>Newsletter</h3><p>Subscribe for latest updates & tips.</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 PetHub. All Rights Reserved.</p></div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const menuBtn = document.querySelector('.menu-btn');
+            
+            function toggleMenu() {
+                sidebar.classList.toggle('active');
+                if(overlay) overlay.classList.toggle('active');
+            }
+            if(menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+        });
+    </script>
+</body>
+</html>

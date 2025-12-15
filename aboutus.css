@@ -1,0 +1,142 @@
+/* =========================================
+   ABOUT US PAGE STYLES
+   ========================================= */
+
+.about-main {
+    flex-grow: 1;
+    padding: 60px 5% 40px;
+    background-color: #F8F9FA; /* Slightly lighter background */
+}
+
+.about-section-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.main-heading {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Info Cards */
+.info-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    border-left: 5px solid var(--secondary-color);
+}
+
+.card-icon {
+    font-size: 30px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-color), #00A39C);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.audience-card {
+    border-left-color: var(--primary-color);
+}
+
+.info-card h2 {
+    color: var(--secondary-color);
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Technology Grid */
+.tech-grid {
+    padding: 30px;
+    background: #EAF6F3;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.tech-grid h3 {
+    color: var(--text-dark);
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.tech-item {
+    display: inline-block;
+    margin: 0 30px;
+}
+
+.tech-item i {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.tech-item p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Team Section */
+.team-section {
+    text-align: center;
+}
+
+.team-section h3 {
+    font-size: 1.4rem;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.team-member {
+    display: inline-block;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 15px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    min-width: 250px;
+}
+
+.team-member h4 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.team-member p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .main-heading { font-size: 2.5rem; }
+    .info-card { flex-direction: column; }
+    .tech-item { margin: 15px 0; display: block; }
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Care Booklet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="care.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar-overlay"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="mobile-close-btn" id="closeSidebarBtn">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+                <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="#" class="active"><i class="fa-solid fa-book-open"></i> Care Tips</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+                <div class="welcome-msg">
+                    <h1>Pet Care Booklet 📖</h1>
+                    <p>Complete guide for Food, Grooming & Accessories.</p>
+                </div>
+                <div class="top-actions">
+                    <div class="profile-pic">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="care-tabs">
+                <button class="tab-btn active" onclick="openPage('dog')"><i class="fa-solid fa-dog"></i> Dogs</button>
+                <button class="tab-btn" onclick="openPage('cat')"><i class="fa-solid fa-cat"></i> Cats</button>
+                <button class="tab-btn" onclick="openPage('bird')"><i class="fa-solid fa-dove"></i> Birds</button>
+                <button class="tab-btn" onclick="openPage('rabbit')"><i class="fa-solid fa-carrot"></i> Rabbits</button>
+            </div>
+
+            <div id="dog" class="booklet-page active-page">
+                <div class="booklet-grid">
+                    <div class="book-card">
+                        <div class="card-icon orange"><i class="fa-solid fa-bowl-food"></i></div>
+                        <h3>Nutrition & Food</h3>
+                        <ul class="tips-list">
+                            <li>High-protein diet is essential for muscle growth.</li>
+                            <li>Avoid chocolate, grapes, and onions (Toxic).</li>
+                            <li>Fresh water should always be available.</li>
+                            <li>Puppies need 3-4 meals a day, adults need 2.</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon teal"><i class="fa-solid fa-shirt"></i></div>
+                        <h3>Grooming & Dress</h3>
+                        <ul class="tips-list">
+                            <li>Brush coat weekly to remove loose fur.</li>
+                            <li>Use dog-specific shampoo (human shampoo dries skin).</li>
+                            <li>Winter coats recommended for short-haired breeds.</li>
+                            <li>Trim nails once a month to prevent pain.</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon green"><i class="fa-solid fa-baseball"></i></div>
+                        <h3>Accessories & Toys</h3>
+                        <ul class="tips-list">
+                            <li>Sturdy leash and collar with ID tag.</li>
+                            <li>Chew toys help with dental health.</li>
+                            <li>Comfortable orthopedic bed for joints.</li>
+                            <li>Puzzle toys to keep them mentally active.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cat" class="booklet-page">
+                <div class="booklet-grid">
+                    <div class="book-card">
+                        <div class="card-icon orange"><i class="fa-solid fa-fish"></i></div>
+                        <h3>Nutrition & Food</h3>
+                        <ul class="tips-list">
+                            <li>Cats are carnivores; they need meat-based protein.</li>
+                            <li>Wet food helps with hydration.</li>
+                            <li>Avoid milk (many cats are lactose intolerant).</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon teal"><i class="fa-solid fa-scissors"></i></div>
+                        <h3>Grooming & Care</h3>
+                        <ul class="tips-list">
+                            <li>Brush long-haired cats daily to prevent mats.</li>
+                            <li>Clean litter box daily (Cats hate dirty boxes).</li>
+                            <li>Scratching posts are essential for nail health.</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon green"><i class="fa-solid fa-couch"></i></div>
+                        <h3>Accessories</h3>
+                        <ul class="tips-list">
+                            <li>Cat tree for climbing and observation.</li>
+                            <li>Laser pointers and feather wands for exercise.</li>
+                            <li>Cozy hideout or cave bed for privacy.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bird" class="booklet-page">
+                <div class="booklet-grid">
+                    <div class="book-card">
+                        <div class="card-icon orange"><i class="fa-solid fa-wheat-awn"></i></div>
+                        <h3>Nutrition & Food</h3>
+                        <ul class="tips-list">
+                            <li>Mix of seeds, pellets, and fresh fruits.</li>
+                            <li>Avoid avocado and caffeine (Deadly).</li>
+                            <li>Calcium blocks are good for beak health.</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon teal"><i class="fa-solid fa-shower"></i></div>
+                        <h3>Grooming & Care</h3>
+                        <ul class="tips-list">
+                            <li>Provide a bird bath for self-cleaning.</li>
+                            <li>Trim wings/nails if necessary (consult vet).</li>
+                            <li>Cover cage at night for proper sleep.</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon green"><i class="fa-solid fa-stopwatch"></i></div>
+                        <h3>Accessories</h3>
+                        <ul class="tips-list">
+                            <li>Various perches of different sizes.</li>
+                            <li>Mirrors and bells for entertainment.</li>
+                            <li>Large cage with room to fly/hop.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="rabbit" class="booklet-page">
+                <div class="booklet-grid">
+                    <div class="book-card">
+                        <div class="card-icon orange"><i class="fa-solid fa-carrot"></i></div>
+                        <h3>Nutrition & Food</h3>
+                        <ul class="tips-list">
+                            <li>80% of diet should be Hay (Timothy Hay).</li>
+                            <li>Fresh leafy greens daily.</li>
+                            <li>Carrots should be treats (high sugar).</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon teal"><i class="fa-solid fa-hand-sparkles"></i></div>
+                        <h3>Grooming & Care</h3>
+                        <ul class="tips-list">
+                            <li>Brush during shedding season.</li>
+                            <li>Check teeth regularly (they never stop growing).</li>
+                            <li>Keep their living area dry to avoid sore hocks.</li>
+                        </ul>
+                    </div>
+                    <div class="book-card">
+                        <div class="card-icon green"><i class="fa-solid fa-house-chimney"></i></div>
+                        <h3>Accessories</h3>
+                        <ul class="tips-list">
+                            <li>Chew blocks (wood) for teeth health.</li>
+                            <li>Tunnels and hideouts for playing.</li>
+                            <li>Large run area for exercise.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // --- TAB LOGIC ---
+        function openPage(petName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.booklet-page');
+            pages.forEach(page => page.classList.remove('active-page'));
+
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(petName).classList.add('active-page');
+            
+            // Highlight button (find button by onclick text - simple logic)
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- SIDEBAR LOGIC (Standard) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const menuBtn = document.querySelector('.menu-btn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+            const allLinks = document.querySelectorAll('.sidebar a');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('active');
+                if(overlay) overlay.classList.toggle('active');
+            }
+            function closeMenu() {
+                sidebar.classList.remove('active');
+                if(overlay) overlay.classList.remove('active');
+            }
+
+            if(menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+            if(closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if(overlay) overlay.addEventListener('click', closeMenu);
+            allLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+            let startX = 0;
+            document.addEventListener('touchstart', e => startX = e.changedTouches[0].screenX);
+            document.addEventListener('touchend', e => {
+                if (startX - e.changedTouches[0].screenX > 50) closeMenu();
+            });
+        });
+    </script>
+
+</body>
+</html>

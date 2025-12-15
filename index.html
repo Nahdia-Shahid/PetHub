@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Happy Pets, Happy Life</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar-overlay"></div>
+
+    <header>
+        <div class="logo">
+            <img src="website logo.png" alt="PetHub Logo" class="logo-img">
+            <span>PetHub</span>
+        </div>
+        
+        <nav class="main-nav">
+    <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="mypets.html">My Pets</a></li>
+        
+        <li><a href="foster.html">Foster</a></li>
+        
+        <li><a href="aboutus.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    </nav>
+
+        <div class="auth-buttons">
+            <a href="login.html" class="login-btn">Log In</a>
+            <a href="signup.html" class="register-btn">Register</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in-up">
+            <h1>Welcome to PetHub 🐾</h1>
+            <p>Your one-stop destination for pet adoption, care tips, and a loving community.</p>
+            <a href="mypets.html" class="cta-button">Explore Gallery</a>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2 class="section-title">What We Offer</h2>
+        <div class="cards-container">
+            
+            <a href="adoption.html" class="card fade-in-up" style="animation-delay: 0.2s; text-decoration: none;">
+                <div class="icon-box"><i class="fa-solid fa-paw"></i></div>
+                <!-- <img src="images/fancy-adoption.png" alt="Pet Adoption" class="card-icon"> -->
+                <h3>Pet Adoption</h3>
+                <p>Find your new best friend. Browse thousands of adoptable pets nearby.</p>
+            </a>
+
+            <a href="care.html" class="card fade-in-up" style="animation-delay: 0.4s; text-decoration: none;">
+                <div class="icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+                <!-- <img src="images/fancy-care.png" alt="Pet Care Tips" class="card-icon"> -->
+                <h3>Pet Care Tips</h3>
+                <p>Expert advice on health, nutrition, and grooming for your furry friends.</p>
+            </a>
+
+            <a href="community.html" class="card fade-in-up" style="animation-delay: 0.6s; text-decoration: none;">
+                <div class="icon-box"><i class="fa-solid fa-users"></i></div>
+                <!-- <img src="images/fancy-community.png" alt="Community" class="card-icon"> -->
+                <h3>Community</h3>
+                <p>Join a community of pet lovers, share photos, and organize playdates.</p>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <h2 class="section-title">Our Happy Pets Gallery</h2>
+        
+        <div class="slider-wrapper">
+            <button class="slider-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            
+            <div class="gallery-slider" id="slider">
+                
+                <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=500" alt="Buddy">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500" alt="Luna">
+                <img src="https://images.pexels.com/photos/372166/pexels-photo-372166.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Oreo">
+                <img src="https://images.pexels.com/photos/1661179/pexels-photo-1661179.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Kiwi">
+                <img src="https://images.pexels.com/photos/1405930/pexels-photo-1405930.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Clucky">
+                <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=500" alt="Max">
+                <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=500" alt="Ginger">
+                <img src="https://images.pexels.com/photos/4001296/pexels-photo-4001296.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Snowball">
+                <img src="https://images.pexels.com/photos/2317904/pexels-photo-2317904.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Rio">
+                <img src="https://images.pexels.com/photos/58997/pexels-photo-58997.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Bella">
+                <img src="https://images.pexels.com/photos/3715587/pexels-photo-3715587.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Rocky">
+                <img src="https://images.pexels.com/photos/4588052/pexels-photo-4588052.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Hammy">
+                <img src="https://images.pexels.com/photos/3777622/pexels-photo-3777622.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Salem">
+                <img src="https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Simba">
+                <img src="https://images.pexels.com/photos/936317/pexels-photo-936317.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Charlie">
+                <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=500" alt="Turtle">
+                <img src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=500" alt="Shepherd">
+                <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=500" alt="Guinea Pig">
+                <img src="https://images.pexels.com/photos/127028/pexels-photo-127028.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Cat">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500" alt="Bulldog">
+                
+            </div>
+
+            <button class="slider-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="center-btn">
+            <a href="mypets.html" class="secondary-btn">View All Pets</a>
+        </div>
+    </section>
+    
+<section class="recommender-cta-section">
+    <div class="recommender-box">
+        <h2>Confused Which Pet is Best for You?</h2>
+        <p>Take our quick AI-powered quiz to find your perfect companion match!</p>
+        <a href="recomender.html" class="recommender-button">
+            <i class="fa-solid fa-brain"></i> Start Matching Quiz
+        </a>
+    </div>
+</section>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>PetHub</h3>
+                <p>Making pets happy, one paw at a time. Join our mission to provide every pet a loving home.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="adoption.html">Adoption</a></li>
+                    <li><a href="care.html">Care Tips</a></li>
+                    <li><a href="admin.html">Admin Panel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-envelope"></i> help@pethub.com</p>
+                <p><i class="fa-solid fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Pet Street, City</p>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                </div>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe for latest updates & tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 PetHub. All Rights Reserved.</p>
+        </div>
+    </footer>
+   <div class="fixed-emergency-cta">
+    <a href="emergency.html" class="emergency-button">
+        <i class="fa-solid fa-triangle-exclamation"></i> <span>EMERGENCY</span>
+    </a>
+</div>
+
+
+    <script>
+        // Mobile Menu Logic (Header wala)
+        // Note: Home page par 'sidebar' class nahi hai, isliye yahan simple toggle logic lagega agar aap future mein add karein.
+        // Filhal slider script zaroori hai.
+
+        const slider = document.getElementById('slider');
+        const nextBtn = document.querySelector('.next-btn');
+        const prevBtn = document.querySelector('.prev-btn');
+
+        if(nextBtn && prevBtn && slider) {
+            nextBtn.addEventListener('click', () => {
+                slider.scrollBy({ left: 320, behavior: 'smooth' });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                slider.scrollBy({ left: -320, behavior: 'smooth' });
+            });
+        }
+    </script>
+
+</body>
+</html>

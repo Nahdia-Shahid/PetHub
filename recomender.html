@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Pet Recommender</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* CRITICAL: VARIABLES FOR STANDALONE PAGE */
+        :root {
+            --primary-color: #00C9BC;    /* Teal/Turquoise */
+            --secondary-color: #FF7F50; /* Coral/Orange */
+            --background-color: #f7f9fc;
+        }
+
+        /* --- 1. FULL SCREEN GRADIENT BACKGROUND --- */
+        body {
+            position: relative; 
+            background: linear-gradient(135deg, var(--primary-color) 0%, #4ADE80 100%); 
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+        }
+        
+        .recommender-page-container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 40px;
+            background: white; 
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); 
+            margin: 80px auto; 
+        }
+
+        /* --- 2. GO BACK BUTTON STYLING (Top Left Corner FIX) --- */
+        .go-back-btn {
+            position: absolute;
+            top: 30px; 
+            left: 30px; 
+            padding: 10px 20px;
+            background: var(--secondary-color); /* Default Orange */
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        .go-back-btn:hover {
+            background: var(--primary-color); /* FIX: Teal/Green on Hover */
+        }
+
+        /* Header/Title Styling */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        /* --- 3. QUIZ GRID AND CARD STYLING --- */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr; 
+            gap: 30px;
+        }
+
+        .quiz-questions-area {
+            background: var(--background-color); 
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .quiz-questions-area h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        /* --- NEW: PROGRESS BAR STYLING --- */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color) 0%, var(--secondary-color) 100%);
+            transition: width 0.4s ease-in-out;
+        }
+        /* --- END PROGRESS BAR STYLING --- */
+
+
+        .quiz-question {
+            margin-bottom: 25px;
+        }
+        
+        /* Heading Bold & Colorful FIX */
+        .quiz-question label {
+            display: block;
+            font-weight: 700; 
+            margin-bottom: 8px;
+            color: var(--secondary-color); /* Orange */
+            font-size: 1.1rem;
+        }
+        .quiz-question select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            appearance: none; 
+            cursor: pointer;
+        }
+        
+        /* Match Button Styling */
+        #calculateMatchBtn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color); 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 201, 188, 0.4); 
+            transition: background 0.3s, transform 0.3s;
+        }
+        #calculateMatchBtn:hover {
+            background: #00A395; 
+            transform: translateY(-2px);
+        }
+
+        /* --- RESULT CARD STYLING --- */
+        .result-card {
+            background: #e6fffb; 
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .result-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .result-display #resultIcon {
+            font-size: 4.5rem;
+            margin-bottom: 15px;
+            transition: color 0.5s;
+        }
+        .result-display #matchResult {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .result-display #matchDescription {
+            color: #555;
+            font-size: 1rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 900px) {
+            .quiz-grid {
+                grid-template-columns: 1fr; 
+            }
+            .recommender-page-container {
+                padding: 20px;
+                width: 95%;
+                margin: 60px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="go-back-btn"><i class="fa-solid fa-arrow-left"></i> Go Back to Home</a>
+
+    <div class="recommender-page-container">
+        
+        <div class="page-header">
+            <h1>Pet Match Recommender 💡</h1>
+            <p>Answer 8 questions to find your ideal companion based on your home, time, and budget.</p>
+        </div>
+
+        <div class="quiz-grid">
+            
+            <div class="quiz-questions-area">
+                <h3>Your Lifestyle Details</h3>
+                
+                <div class="progress-container">
+                    <div id="quiz-progress" class="progress-bar" style="width: 0%;"></div>
+                </div>
+                <div class="form-group quiz-question">
+                    <label for="q1_activity">1. How active is your lifestyle / How much time for exercise?</label>
+                    <select id="q1_activity">
+                        <option value="none">-- Select --</option> <option value="low">Low (Minimal exercise time, quiet home)</option>
+                        <option value="medium">Medium (Regular walks, moderate play)</option>
+                        <option value="high">High (1hr+ intense exercise/day, very active)</option>
+                    </select>
+                </div>
+
+                <div class="form-group quiz-question">
+                    <label for="q2_size">2. What size of pet are you comfortable with?</label>
+                    <select id="q2_size">
+                        <option value="none">-- Select --</option>
+                        <option value="small">Small (Cat, Rabbit, small breed dog)</option>
+                        <option value="medium">Medium (Mid-size dog breeds)</option>
+                        <option value="large">Large (Big dog breeds)</option>
+                    </select>
+                </div>
+
+                <div class="form-group quiz-question">
+                    <label for="q3_grooming">3. How much time can you dedicate to grooming (brushing/bathing)?</label>
+                    <select id="q3_grooming">
+                        <option value="none">-- Select --</option>
+                        <option value="low">Low (Minimal maintenance, short coat)</option>
+                        <option value="high">High (Daily brushing, complex grooming)</option>
+                    </select>
+                </div>
+
+                <div class="form-group quiz-question">
+                    <label for="q4_alone">4. How many hours will the pet spend alone daily?</label>
+                    <select id="q4_alone">
+                        <option value="none">-- Select --</option>
+                        <option value="low">0-4 hours (Always someone home)</option>
+                        <option value="medium">4-8 hours</option>
+                        <option value="high">8+ hours (Long periods alone)</option>
+                    </select>
+                </div>
+
+                <div class="form-group quiz-question">
+                    <label for="q5_noise">5. How much noise/barking is acceptable in your home?</label>
+                    <select id="q5_noise">
+                        <option value="none">-- Select --</option>
+                        <option value="low">Low Noise (Apartment living)</option>
+                        <option value="medium">Moderate Noise</option>
+                        <option value="high">High Noise (Doesn't matter)</option>
+                    </select>
+                </div>
+
+                <div class="form-group quiz-question">
+                    <label for="q6_budget">6. What is your approximate monthly budget for pet expenses?</label>
+                    <select id="q6_budget">
+                        <option value="none">-- Select --</option>
+                        <option value="low">Low (Basic food only)</option>
+                        <option value="medium">Medium (Good food, treats, toys)</option>
+                        <option value="high">High (Premium food, training, regular grooming)</option>
+                    </select>
+                </div>
+
+                <div class="form-group quiz-question">
+                    <label for="q7_experience">7. What is your prior pet ownership experience?</label>
+                    <select id="q7_experience">
+                        <option value="none">-- Select --</option>
+                        <option value="none_exp">None / Beginner</option>
+                        <option value="some">Some (Childhood pet, etc.)</option>
+                        <option value="expert">Expert (Owned multiple pets/breeds)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group quiz-question">
+                    <label for="q8_home">8. What best describes your living situation?</label>
+                    <select id="q8_home">
+                        <option value="none">-- Select --</option>
+                        <option value="apartment">Apartment / Small Home</option>
+                        <option value="medium">Medium Home with Backyard</option>
+                        <option value="large">Large House with Large Yard/Land</option>
+                    </select>
+                </div>
+
+
+                <button id="calculateMatchBtn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Find My Perfect Match!
+                </button>
+                
+            </div>
+            
+            <div class="result-card">
+                <h3>Your Pet Match 💖</h3>
+                <div class="result-display">
+                    <i id="resultIcon" class="fa-solid fa-question-circle" style="font-size: 4rem; color: #999; margin-bottom: 15px;"></i>
+                    <h2 id="matchResult" style="color: var(--primary-color);">---</h2>
+                    <p id="matchDescription" style="margin-top: 15px; color: #555;">Answer the questions to see your match!</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('calculateMatchBtn').addEventListener('click', calculatePetMatch);
+            
+            // Listener for Progress Update
+            const quizSelects = document.querySelectorAll('.quiz-question select');
+            quizSelects.forEach(select => {
+                select.addEventListener('change', updateProgressBar);
+            });
+        });
+
+        // --- PROGRESS BAR LOGIC ---
+        function updateProgressBar() {
+            const totalQuestions = 8;
+            let answeredQuestions = 0;
+            const quizSelects = document.querySelectorAll('.quiz-question select');
+            
+            quizSelects.forEach(select => {
+                // Check if any option other than the default "none" (Select) is chosen
+                if (select.value !== 'none') { 
+                    answeredQuestions++;
+                }
+            });
+
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('quiz-progress').style.width = `${progress}%`;
+        }
+
+
+        // =======================================================
+        // PET RECOMMENDER LOGIC (UPDATED FOR 8 QUESTIONS)
+        // =======================================================
+
+        function calculatePetMatch() {
+            const activity = document.getElementById('q1_activity').value;
+            const size = document.getElementById('q2_size').value;
+            const grooming = document.getElementById('q3_grooming').value;
+            const alone = document.getElementById('q4_alone').value;
+            const noise = document.getElementById('q5_noise').value;
+            const budget = document.getElementById('q6_budget').value;
+            const experience = document.getElementById('q7_experience').value;
+            const home = document.getElementById('q8_home').value;
+
+            // Input Validation: Check if all questions are answered (value is not 'none')
+            const allInputs = [activity, size, grooming, alone, noise, budget, experience, home];
+            if (allInputs.some(input => input === 'none')) {
+                 document.getElementById('matchResult').textContent = "Incomplete Quiz";
+                 document.getElementById('matchDescription').textContent = "Please answer all 8 questions to find your match!";
+                 document.getElementById('resultIcon').className = 'fa-solid fa-triangle-exclamation';
+                 document.getElementById('resultIcon').style.color = '#FF5255';
+                 return;
+            }
+
+
+            let dogScore = 0;
+            let catScore = 0;
+            let smallPetScore = 0; // Fish, Hamster, etc.
+            
+            // 1. ACTIVITY LEVEL
+            if (activity === 'high') { dogScore += 10; } 
+            else if (activity === 'medium') { dogScore += 5; catScore += 3; } 
+            else { catScore += 8; smallPetScore += 7; dogScore -= 5; } 
+
+            // 2. PET SIZE
+            if (size === 'large') { dogScore += 8; catScore -= 5; } 
+            else if (size === 'medium') { dogScore += 5; } 
+            else { catScore += 5; smallPetScore += 5; } 
+
+            // 3. GROOMING TIME
+            if (grooming === 'high') { dogScore += 3; catScore += 3; } 
+            else { smallPetScore += 4; } 
+
+            // 4. TIME ALONE
+            if (alone === 'high') { catScore += 6; smallPetScore += 5; dogScore -= 8; }
+            else if (alone === 'medium') { catScore += 3; dogScore -= 2; }
+            else { dogScore += 4; }
+
+            // 5. NOISE LEVEL
+            if (noise === 'low') { catScore += 5; smallPetScore += 5; dogScore -= 10; } 
+            else if (noise === 'medium') { dogScore += 3; }
+            else { dogScore += 5; } 
+
+            // 6. BUDGET
+            if (budget === 'low') { smallPetScore += 8; dogScore -= 8; catScore -= 3; }
+            else if (budget === 'medium') { dogScore += 4; catScore += 4; }
+            else { dogScore += 6; catScore += 2; }
+
+            // 7. EXPERIENCE (Note: using 'none_exp' to avoid collision with 'none' default option)
+            if (experience === 'none_exp') { smallPetScore += 5; dogScore -= 5; }
+            else if (experience === 'expert') { dogScore += 5; }
+
+            // 8. HOME SIZE
+            if (home === 'apartment') { catScore += 7; smallPetScore += 6; dogScore -= 8; }
+            else if (home === 'medium') { dogScore += 5; catScore += 2; }
+            else { dogScore += 8; }
+
+
+            // --- DETERMINE FINAL MATCH ---
+            let match = 'Active Dog';
+            let description = 'You have a high-energy lifestyle and resources for a devoted, trainable companion. We suggest an active dog breed like a Labrador or Border Collie.';
+            
+            const maxScore = Math.max(dogScore, catScore, smallPetScore);
+
+            if (maxScore === catScore && catScore > dogScore) {
+                match = 'Independent Cat';
+                description = 'You value independence and comfort, and have a steady energy level. A cat is the purr-fect match for your lifestyle.';
+            } else if (maxScore === smallPetScore && smallPetScore > dogScore) {
+                match = 'Small Companion';
+                description = 'Your primary concern is low time and budget commitment. A rabbit, hamster, or fish will be a delightful and low-maintenance companion.';
+            } else if (maxScore === dogScore) {
+                // Dog description already set as default
+            } else {
+                 match = 'Any Companion';
+                 description = 'Your results are balanced! Consider any pet, but focus on rescue or adoption to find a match tailored to your exact needs.';
+            }
+
+            // --- DISPLAY RESULTS ---
+            document.getElementById('matchResult').textContent = `Match: ${match}`;
+            document.getElementById('matchDescription').textContent = description;
+            
+            // Icon color based on match
+            const resultIcon = document.getElementById('resultIcon');
+            
+            if (match.includes('Dog')) {
+                resultIcon.className = 'fa-solid fa-dog';
+                resultIcon.style.color = 'var(--primary-color)';
+            } else if (match.includes('Cat')) {
+                resultIcon.className = 'fa-solid fa-cat';
+                resultIcon.style.color = 'var(--secondary-color)';
+            } else {
+                resultIcon.className = 'fa-solid fa-fish';
+                resultIcon.style.color = '#777'; 
+            }
+        }
+    </script>
+</body>
+</html>

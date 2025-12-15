@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mypets.css">
+    <link rel="stylesheet" href="logout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <p>Are you sure you want to log out? You will be returned to the login screen.</p>
+            <div class="modal-actions">
+                <button onclick="closeLogoutModal()" class="btn-cancel">Cancel</button>
+                <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            
+            <div class="mobile-close-btn" id="closeSidebarBtn">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+                <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                <li><a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="sidebar-logout">
+                <a href="#" onclick="openLogoutModal()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="welcome-msg">
+                    <h1>Welcome, Alex! 👋</h1>
+                    <p>Here is what's happening with your pets today.</p>
+                </div>
+                
+                <div class="top-actions">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="add-pet-btn">+ Add Pet</button>
+                    <div class="profile-pic">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="stat-icon orange-bg"><i class="fa-solid fa-dog"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Pets</h3>
+                        <h2>4</h2>
+                        <p>+1 new this month</p>
+                    </div>
+                </div>
+                <div class="stat-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="stat-icon teal-bg"><i class="fa-solid fa-calendar-days"></i></div>
+                    <div class="stat-info">
+                        <h3>Appointments</h3>
+                        <h2>2</h2>
+                        <p>Next: Grooming tomorrow</p>
+                    </div>
+                </div>
+                <div class="stat-card fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="stat-icon green-bg"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="stat-info">
+                        <h3>Food Supply</h3>
+                        <h2>High</h2>
+                        <p>Stock is sufficient</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-widgets">
+                <div class="widget-card big-widget fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="widget-header">
+                        <h3>Health Trends</h3>
+                        <select style="padding: 5px; border-radius: 5px; border: 1px solid #ddd;">
+                            <option>This Week</option>
+                            <option>This Month</option>
+                        </select>
+                    </div>
+                    <div class="graph-placeholder">
+                        <div class="bar" style="height: 40%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 50%;"></div>
+                        <div class="bar" style="height: 90%;"></div>
+                        <div class="bar" style="height: 60%;"></div>
+                        <div class="bar" style="height: 80%;"></div>
+                        <div class="bar" style="height: 45%;"></div>
+                    </div>
+                </div>
+
+                <div class="widget-card small-widget fade-in-up" style="animation-delay: 0.5s;">
+                    <h3>Recent Activity</h3>
+                    <ul class="activity-list">
+                        <li>
+                            <span class="dot teal"></span>
+                            <div><strong>Luna's Checkup</strong><p>Completed 2 hours ago</p></div>
+                        </li>
+                        <li>
+                            <span class="dot orange"></span>
+                            <div><strong>Vaccination Reminder</strong><p>Rex's shot is due tomorrow</p></div>
+                        </li>
+                        <li>
+                            <span class="dot green"></span>
+                            <div><strong>Food Ordered</strong><p>2 bags of dry food</p></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="addPetModal">
+        <div class="modal-card">
+            <div id="petFormSection">
+                <div class="modal-header">
+                    <h2>Add New Pet 🐾</h2>
+                    <button class="close-btn" id="closeModalBtn">&times;</button>
+                </div>
+                <form id="newPetForm">
+                    <div class="form-group">
+                        <label>Pet Name</label>
+                        <input type="text" placeholder="e.g. Bruno" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select><option>Dog</option><option>Cat</option><option>Bird</option><option>Rabbit</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Breed</label>
+                            <input type="text" placeholder="e.g. Husky">
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                        <button type="submit" class="btn-save">Save Pet</button>
+                    </div>
+                </form>
+            </div>
+            <div id="petSuccessMessage" style="display: none; text-align: center; padding: 20px;">
+                <div class="success-icon-container"><i class="fa-solid fa-circle-check" style="font-size: 60px; color: #4ADE80;"></i></div>
+                <h2 style="margin-top: 15px; color: #333;">Awesome! 🎉</h2>
+                <p style="color: #666; margin-top: 5px;">Your new pet has been added successfully.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // --- SIDEBAR LOGIC ---
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const menuBtn = document.querySelector('.menu-btn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+            const allLinks = document.querySelectorAll('.sidebar a');
+
+            function openMenu() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            }
+
+            function closeMenu() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+
+            if (menuBtn) menuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openMenu();
+            });
+
+            if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if (overlay) overlay.addEventListener('click', closeMenu);
+
+            allLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // --- MODAL LOGIC ---
+            const modal = document.getElementById('addPetModal');
+            const addBtn = document.querySelector('.add-pet-btn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const formSection = document.getElementById('petFormSection');
+            const successMessage = document.getElementById('petSuccessMessage');
+            const form = document.getElementById('newPetForm');
+
+            if (addBtn) {
+                addBtn.addEventListener('click', () => {
+                    modal.style.display = 'flex';
+                    formSection.style.display = 'block';
+                    successMessage.style.display = 'none';
+                    form.reset();
+                });
+            }
+
+            function hideModal() {
+                modal.style.display = 'none';
+            }
+
+            if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+            if (cancelModalBtn) cancelModalBtn.addEventListener('click', hideModal);
+
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    formSection.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    setTimeout(hideModal, 2000);
+                });
+            }
+
+            window.addEventListener('click', (e) => {
+                if (e.target == modal) hideModal();
+            });
+
+        });
+
+        
+function openLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'flex';
+}
+
+function closeLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'none';
+}
+
+
+const logoutModal = document.getElementById('logoutModal');
+if (logoutModal) {
+    window.addEventListener('click', (e) => {
+        if (e.target === logoutModal) {
+            closeLogoutModal();
+        }
+    });
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - My Pets</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mypets.css">
+    <link rel="stylesheet" href="logout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+           <div class="mobile-close-btn" onclick="closeSidebar()">
+    <i class="fa-solid fa-circle-chevron-left"></i>
+</div>
+            
+            <div class="mobile-close-btn" onclick="closeSidebar()">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html" class="active"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+               <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                <li><a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="sidebar-logout">
+               <a href="#" onclick="openLogoutModal()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-bar">
+                <div class="menu-btn" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+</div>
+                <div class="welcome-msg">
+                    <h1>My Pets Collection 🐾</h1>
+                    <p>Here are your 15 lovely pets.</p>
+                </div>
+                <button class="add-pet-btn">+ Add New Pet</button>
+            </header>
+
+            <div class="pets-grid">
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/2253275/pexels-photo-2253275.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Dog">
+                        <span class="pet-badge dog">Dog</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Buddy</h3>
+                        <p class="breed">Golden Retriever</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 3 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Cat">
+                        <span class="pet-badge cat">Cat</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Luna</h3>
+                        <p class="breed">White Persian</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Female</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 2 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/372166/pexels-photo-372166.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Rabbit">
+                        <span class="pet-badge other">Rabbit</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Oreo</h3>
+                        <p class="breed">Holland Lop</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 1 Yr</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/1661179/pexels-photo-1661179.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Parrot">
+                        <span class="pet-badge bird">Bird</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Kiwi</h3>
+                        <p class="breed">Green Macaw</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 4 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/1405930/pexels-photo-1405930.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Hen">
+                        <span class="pet-badge bird">Hen</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Clucky</h3>
+                        <p class="breed">Domestic Hen</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Female</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 1 Yr</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/1851164/pexels-photo-1851164.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Dog">
+                        <span class="pet-badge dog">Dog</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Max</h3>
+                        <p class="breed">Pug</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 5 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/104827/cat-pet-animal-domestic-104827.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Cat">
+                        <span class="pet-badge cat">Cat</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Ginger</h3>
+                        <p class="breed">Orange Tabby</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 3 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/4001296/pexels-photo-4001296.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Rabbit">
+                        <span class="pet-badge other">Rabbit</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Snowball</h3>
+                        <p class="breed">White Bunny</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Female</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 1 Yr</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/2317904/pexels-photo-2317904.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Parrot">
+                        <span class="pet-badge bird">Bird</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Rio</h3>
+                        <p class="breed">Budgie</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 1 Yr</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/58997/pexels-photo-58997.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Dog">
+                        <span class="pet-badge dog">Dog</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Bella</h3>
+                        <p class="breed">Corgi</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Female</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 2 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/3715587/pexels-photo-3715587.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Dog">
+                        <span class="pet-badge dog">Dog</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Rocky</h3>
+                        <p class="breed">Siberian Husky</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 4 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/4588052/pexels-photo-4588052.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Hamster">
+                        <span class="pet-badge other">Other</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Hammy</h3>
+                        <p class="breed">Golden Hamster</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 1 Yr</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/3777622/pexels-photo-3777622.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Cat">
+                        <span class="pet-badge cat">Cat</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Salem</h3>
+                        <p class="breed">Bombay Cat</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 5 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Cat">
+                        <span class="pet-badge cat">Cat</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Simba</h3>
+                        <p class="breed">Maine Coon</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 4 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/936317/pexels-photo-936317.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Dog">
+                        <span class="pet-badge dog">Dog</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Charlie</h3>
+                        <p class="breed">Beagle</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 2 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/127028/pexels-photo-127028.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Cat">
+                        <span class="pet-badge cat">Cat</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Nala</h3>
+                        <p class="breed">Domestic Shorthair</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Female</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 2 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <div class="modal-overlay" id="addPetModal">
+        <div class="modal-card">
+            
+            <div id="petFormSection">
+                <div class="modal-header">
+                    <h2>Add New Pet 🐾</h2>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                
+                <form id="newPetForm">
+                    <div class="form-group">
+                        <label>Pet Name</label>
+                        <input type="text" placeholder="e.g. Bruno" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select>
+                                <option>Dog</option>
+                                <option>Cat</option>
+                                <option>Bird</option>
+                                <option>Rabbit</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Breed</label>
+                            <input type="text" placeholder="e.g. Husky">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Age (Years)</label>
+                            <input type="number" placeholder="e.g. 2" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Photo</label>
+                        <input type="file" class="file-input">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn-save">Save Pet</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="petSuccessMessage" style="display: none; text-align: center; padding: 20px;">
+                <div class="success-icon-container">
+                    <i class="fa-solid fa-circle-check" style="font-size: 60px; color: #4ADE80;"></i>
+                </div>
+                <h2 style="margin-top: 15px; color: #333;">Awesome! 🎉</h2>
+                <p style="color: #666; margin-top: 5px;">Your new pet has been added successfully.</p>
+            </div>
+            <div class="wellness-tracker">
+    <p>Wellness Score: <span id="score1">75%</span></p>
+    <div class="progress-container">
+        <div id="progress1" class="progress-bar" style="width: 75%;">75%</div>
+    </div>
+    <small style="color: var(--secondary-color);">Next task: Annual Vaccination due soon.</small>
+</div>
+
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('addPetModal');
+        const addBtn = document.querySelector('.add-pet-btn');
+        const formSection = document.getElementById('petFormSection');
+        const successMessage = document.getElementById('petSuccessMessage');
+        const form = document.getElementById('newPetForm');
+
+        // Open Modal
+        addBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+            // Reset to form view every time we open
+            formSection.style.display = 'block';
+            successMessage.style.display = 'none';
+            form.reset(); // Clear old data
+        });
+
+        // Close Modal
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Handle Save Button Click
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // to stop refreshing 
+
+            // 1. Hide Form
+            formSection.style.display = 'none';
+            
+            // 2. Show Success Message
+            successMessage.style.display = 'block';
+
+            // 3. Auto Close after 2 seconds
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        });
+
+        // Close if clicked outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+   <script>
+        // 1. to open sidebar  (Global)
+        window.toggleSidebar = function() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+        }
+
+        // 2. to close sidebar  (Global)
+        window.closeSidebar = function() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+
+        // 3. Auto-Close on Links 
+        document.addEventListener("DOMContentLoaded", function() {
+            const links = document.querySelectorAll(".sidebar a"); 
+            
+            links.forEach(link => {
+                link.addEventListener("click", () => {
+                    closeSidebar();
+                });
+            });
+        });
+
+    
+function openLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'flex';
+}
+
+function closeLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'none';
+}
+
+
+const logoutModal = document.getElementById('logoutModal');
+if (logoutModal) {
+    window.addEventListener('click', (e) => {
+        if (e.target === logoutModal) {
+            closeLogoutModal();
+        }
+    });
+}
+    </script>
+</body>
+</html>

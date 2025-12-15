@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Approvals Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin-approvals.css"> 
+    <link rel="stylesheet" href="logout.css">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <div class="sidebar-overlay"></div>
+
+    <div class="dashboard-container admin-theme">
+        
+        <aside class="sidebar">
+            <div class="mobile-close-btn" id="closeSidebarBtn">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2 style="color:white !important;">Admin<span>Panel</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+    <li><a href="admin.html"><i class="fa-solid fa-gauge-high"></i> Admin Dashboard</a></li>
+    <li><a href="admin-pets.html"><i class="fa-solid fa-paw"></i> Manage Pets</a></li>
+    <li><a href="admin-users.html"><i class="fa-solid fa-user-gear"></i> Manage Users</a></li>
+    <li><a href="admin-approvals.html"class="active"><i class="fa-solid fa-clipboard-check"></i> Approvals</a></li>
+    <li><a href="admin-settings.html"><i class="fa-solid fa-gear"></i> Site Settings</a></li>
+</ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="sidebar-logout">
+                <a href="#" onclick="openLogoutModal()" style="color:#FF5252;"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+                <div class="welcome-msg">
+                    <h1>Approvals Center 📋</h1>
+                    <p>Total items pending review: 12</p>
+                </div>
+                
+                <div class="top-actions">
+                    <div class="profile-pic">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="Admin">
+                    </div>
+                </div>
+            </header>
+
+            <div class="widget-card full-width-widget fade-in-up">
+                <div style="overflow-x: auto;">
+                    <table class="admin-approval-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Type</th>
+                                <th>Subject</th>
+                                <th>Submitted By</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Request ID">#A001</td>
+                                <td data-label="Type" class="type-pet">New Pet Listing</td>
+                                <td data-label="Subject">Dog: Siberian Husky (Rocky)</td>
+                                <td data-label="Submitted By">Sarah J.</td>
+                                <td data-label="Date">2025-11-29</td>
+                                <td data-label="Action" class="action-buttons">
+                                    <button class="btn-approve-action"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="btn-reject-action"><i class="fa-solid fa-xmark"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="Request ID">#A002</td>
+                                <td data-label="Type" class="type-adoption">Adoption Application</td>
+                                <td data-label="Subject">Adoption request for Misty (Cat)</td>
+                                <td data-label="Submitted By">Omar K.</td>
+                                <td data-label="Date">2025-11-28</td>
+                                <td data-label="Action" class="action-buttons">
+                                    <button class="btn-approve-action"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="btn-reject-action"><i class="fa-solid fa-xmark"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="Request ID">#A003</td>
+                                <td data-label="Type" class="type-user">New User Signup</td>
+                                <td data-label="Subject">Validate new account (Hina B.)</td>
+                                <td data-label="Submitted By">Hina B.</td>
+                                <td data-label="Date">2025-11-27</td>
+                                <td data-label="Action" class="action-buttons">
+                                    <button class="btn-approve-action"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="btn-reject-action"><i class="fa-solid fa-xmark"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="Request ID">#A004</td>
+                                <td data-label="Type" class="type-pet">Listing Update</td>
+                                <td data-label="Subject">Update age for Charlie (Beagle)</td>
+                                <td data-label="Submitted By">Tom H.</td>
+                                <td data-label="Date">2025-11-26</td>
+                                <td data-label="Action" class="action-buttons">
+                                    <button class="btn-approve-action"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="btn-reject-action"><i class="fa-solid fa-xmark"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="Request ID">#A005</td>
+                                <td data-label="Type" class="type-report">Content Report</td>
+                                <td data-label="Subject">Report against user #404</td>
+                                <td data-label="Submitted By">Mia L.</td>
+                                <td data-label="Date">2025-11-25</td>
+                                <td data-label="Action" class="action-buttons">
+                                    <button class="btn-approve-action" style="background:#ddd; color:#333;">Review</button>
+                                    <button class="btn-reject-action"><i class="fa-solid fa-flag"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <button class="load-more-btn">Load More Approvals</button>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="logoutModal" style="display: none;"> 
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <p>Are you sure you want to log out? You will be returned to the login screen.</p>
+            <div class="modal-actions">
+                <button onclick="closeLogoutModal()" class="btn-cancel">Cancel</button>
+                <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Log Out Modal Functions
+        function openLogoutModal() { document.getElementById('logoutModal').style.display = 'flex'; }
+        function closeLogoutModal() { document.getElementById('logoutModal').style.display = 'none'; }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // --- SIDEBAR TOGGLE ---
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const menuBtn = document.querySelector('.menu-btn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+            const allLinks = document.querySelectorAll('.sidebar a');
+
+            function openMenu() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            }
+
+            function closeMenu() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+
+            // Events
+            if (menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); openMenu(); });
+            if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if (overlay) overlay.addEventListener('click', closeMenu);
+            allLinks.forEach(link => link.addEventListener('click', closeMenu));
+            
+            // Log Out Modal Close on Outside Click
+            const logoutModal = document.getElementById('logoutModal');
+            if (logoutModal) {
+                window.addEventListener('click', (e) => {
+                    if (e.target === logoutModal) {
+                        closeLogoutModal();
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

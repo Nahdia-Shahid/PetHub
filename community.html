@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Community</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="community.css">
+    <link rel="stylesheet" href="mypets.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar-overlay"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="mobile-close-btn" id="closeSidebarBtn">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+                <li><a href="#" class="active"><i class="fa-solid fa-users"></i> Community</a></li>
+                <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="welcome-msg">
+                    <h1>Pet Community 🌍</h1>
+                    <p>Share your pet moments with the world.</p>
+                </div>
+                
+                <div class="top-actions">
+                    <button class="add-pet-btn" id="createPostBtn"><i class="fa-solid fa-pen-nib"></i> Create Post</button>
+                    <div class="profile-pic">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="feed-container">
+                
+                <div class="post-card fade-in-up">
+                    <div class="post-header">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100" class="user-avatar" alt="User">
+                        <div class="user-info">
+                            <h4>Sarah Jenkins</h4>
+                            <span>2 hours ago</span>
+                        </div>
+                        <i class="fa-solid fa-ellipsis post-menu"></i>
+                    </div>
+                    <p class="post-text">Buddy enjoying his first day at the beach! 🌊🐕 He loves the water so much.</p>
+                    <img src="https://images.pexels.com/photos/2253275/pexels-photo-2253275.jpeg?auto=compress&cs=tinysrgb&w=800" class="post-img" alt="Post Image">
+                    <div class="post-stats">
+                        <span><i class="fa-solid fa-heart"></i> 120 Likes</span>
+                        <span><i class="fa-solid fa-comment"></i> 45 Comments</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="fa-regular fa-heart"></i> Like</button>
+                        <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+                        <button class="action-btn"><i class="fa-solid fa-share"></i> Share</button>
+                    </div>
+                </div>
+
+                <div class="post-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="post-header">
+                        <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100" class="user-avatar" alt="User">
+                        <div class="user-info">
+                            <h4>Mike Ross</h4>
+                            <span>5 hours ago</span>
+                        </div>
+                        <i class="fa-solid fa-ellipsis post-menu"></i>
+                    </div>
+                    <p class="post-text">Just adopted this little cutie! Help me name her? 😻</p>
+                    <img src="https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg?auto=compress&cs=tinysrgb&w=800" class="post-img" alt="Post Image">
+                    <div class="post-stats">
+                        <span><i class="fa-solid fa-heart"></i> 340 Likes</span>
+                        <span><i class="fa-solid fa-comment"></i> 89 Comments</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="fa-regular fa-heart"></i> Like</button>
+                        <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+                        <button class="action-btn"><i class="fa-solid fa-share"></i> Share</button>
+                    </div>
+                </div>
+
+                <div class="post-card fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="post-header">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" class="user-avatar" alt="User">
+                        <div class="user-info">
+                            <h4>Emily Clark</h4>
+                            <span>1 day ago</span>
+                        </div>
+                        <i class="fa-solid fa-ellipsis post-menu"></i>
+                    </div>
+                    <p class="post-text">Look at his colors! 🦜 Nature is amazing.</p>
+                    <img src="https://images.pexels.com/photos/1661179/pexels-photo-1661179.jpeg?auto=compress&cs=tinysrgb&w=800" class="post-img" alt="Post Image">
+                    <div class="post-stats">
+                        <span><i class="fa-solid fa-heart"></i> 85 Likes</span>
+                        <span><i class="fa-solid fa-comment"></i> 12 Comments</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="fa-regular fa-heart"></i> Like</button>
+                        <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+                        <button class="action-btn"><i class="fa-solid fa-share"></i> Share</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="postModal">
+        <div class="modal-card">
+            
+            <div id="postFormSection">
+                <div class="modal-header">
+                    <h2>Create Post 📝</h2>
+                    <button class="close-btn" onclick="closePostModal()">&times;</button>
+                </div>
+                
+                <form id="newPostForm">
+                    <div class="form-group">
+                        <label>What's on your mind?</label>
+                        <textarea style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 10px; height: 100px; outline: none;" placeholder="Share your pet's story..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Photo/Video</label>
+                        <input type="file" class="file-input" required>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closePostModal()">Cancel</button>
+                        <button type="submit" class="btn-save">Post</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="postSuccessMessage" style="display: none; text-align: center; padding: 20px;">
+                <div class="success-icon-container">
+                    <i class="fa-solid fa-circle-check" style="font-size: 60px; color: #4ADE80;"></i>
+                </div>
+                <h2 style="margin-top: 15px; color: #333;">Posted! 🎉</h2>
+                <p style="color: #666; margin-top: 5px;">Your post is now live.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- SIDEBAR LOGIC ---
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const menuBtn = document.querySelector('.menu-btn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+            const allLinks = document.querySelectorAll('.sidebar a');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('active');
+                if(overlay) overlay.classList.toggle('active');
+            }
+            function closeMenu() {
+                sidebar.classList.remove('active');
+                if(overlay) overlay.classList.remove('active');
+            }
+
+            if(menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+            if(closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if(overlay) overlay.addEventListener('click', closeMenu);
+            allLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+            let startX = 0;
+            document.addEventListener('touchstart', e => startX = e.changedTouches[0].screenX);
+            document.addEventListener('touchend', e => {
+                if (startX - e.changedTouches[0].screenX > 50) closeMenu();
+            });
+
+            // --- POST MODAL LOGIC ---
+            const postModal = document.getElementById('postModal');
+            const createPostBtn = document.getElementById('createPostBtn');
+            const postForm = document.getElementById('newPostForm');
+            const formSec = document.getElementById('postFormSection');
+            const successMsg = document.getElementById('postSuccessMessage');
+
+            // Open Modal
+            if(createPostBtn) {
+                createPostBtn.addEventListener('click', () => {
+                    postModal.style.display = 'flex';
+                    formSec.style.display = 'block';
+                    successMsg.style.display = 'none';
+                    postForm.reset();
+                });
+            }
+
+            // Close Function (Global)
+            window.closePostModal = function() {
+                postModal.style.display = 'none';
+            }
+
+            // Form Submit
+            if(postForm) {
+                postForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    formSec.style.display = 'none';
+                    successMsg.style.display = 'block';
+                    setTimeout(closePostModal, 2000);
+                });
+            }
+
+            // Outside Click
+            window.addEventListener('click', (e) => {
+                if (e.target == postModal) closePostModal();
+            });
+        });
+    </script>
+
+</body>
+</html>

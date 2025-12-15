@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page-body">
+
+    <a href="index.html" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="login-container fade-in-up">
+        
+        <div class="login-header">
+            <div class="login-logo">
+                <img src="website logo.png" alt="PetHub Logo">
+            </div>
+            <h1 class="logo-text">Pet<span>Hub</span></h1>
+        </div>
+
+        <div class="welcome-text">
+            <h2>Create an Account</h2>
+            <p>Join the PetHub community</p>
+        </div>
+
+        <div class="login-card">
+            <form action="#">
+                
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="name@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Min. 8 characters" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Re-enter password" required>
+                </div>
+
+                <div class="terms-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the Terms and Conditions</label>
+                </div>
+
+                <button type="submit" class="full-width-btn">Sign Up</button>
+
+                <div class="signup-link">
+                    Already have an account? <a href="login.html">Log In</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+ <script>
+        
+        window.toggleSidebar = function() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+        }
+
+        
+        window.closeSidebar = function() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            const links = document.querySelectorAll(".sidebar a"); 
+            
+            links.forEach(link => {
+                link.addEventListener("click", () => {
+                    closeSidebar(); 
+                });
+            });
+        });
+    </script>
+</body>
+</html>

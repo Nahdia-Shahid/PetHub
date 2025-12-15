@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - My Wishlist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="mypets.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar-overlay"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="mobile-close-btn" id="closeSidebarBtn">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+                <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                  <li><a href="#" class="active"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="sidebar-logout">
+                <a href="#" onclick="openLogoutModal()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="welcome-msg">
+                    <h1>My Pet Wishlist ❤️</h1>
+                    <p>Pets saved from the adoption gallery.</p>
+                </div>
+                
+                <div class="top-actions">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search saved pets...">
+                    </div>
+                    <div class="profile-pic">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="pets-grid">
+                
+                <div class="pet-card fade-in-up">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/104827/cat-pet-animal-domestic-104827.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Cat">
+                        <span class="pet-badge cat">Cat</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Luna</h3>
+                        <p class="breed">Persian Cat</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Female</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 2 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-adopt">Adopt Now</button>
+                            <button class="btn-remove"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pet-card fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/2253275/pexels-photo-2253275.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Dog">
+                        <span class="pet-badge dog">Dog</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Buddy</h3>
+                        <p class="breed">Golden Retriever</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Male</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 3 Yrs</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-adopt">Adopt Now</button>
+                            <button class="btn-remove"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pet-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="pet-img">
+                        <img src="https://images.pexels.com/photos/4001296/pexels-photo-4001296.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Rabbit">
+                        <span class="pet-badge other">Rabbit</span>
+                    </div>
+                    <div class="pet-info">
+                        <h3>Snowball</h3>
+                        <p class="breed">White Bunny</p>
+                        <div class="pet-details">
+                            <span><i class="fa-solid fa-venus-mars"></i> Female</span>
+                            <span><i class="fa-solid fa-cake-candles"></i> 1 Yr</span>
+                        </div>
+                        <div class="pet-actions">
+                            <button class="btn-adopt">Adopt Now</button>
+                            <button class="btn-remove"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="empty-state">
+                <p>Your wishlist is empty. Start saving pets from the <a href="adoption.html">Adoption Gallery</a>!</p>
+            </div>
+            
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <p>Are you sure you want to log out? You will be returned to the login screen.</p>
+            <div class="modal-actions">
+                <button onclick="closeLogoutModal()" class="btn-cancel">Cancel</button>
+                <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const menuBtn = document.querySelector('.menu-btn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+            const allLinks = document.querySelectorAll('.sidebar a');
+            
+            // Sidebar Functions
+            function toggleMenu() { sidebar.classList.toggle('active'); if(overlay) overlay.classList.toggle('active'); }
+            function closeMenu() { sidebar.classList.remove('active'); if(overlay) overlay.classList.remove('active'); }
+
+            // Events
+            if(menuBtn) menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+            if(closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if(overlay) overlay.addEventListener('click', closeMenu);
+            allLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+            // Swipe Logic
+            let startX = 0;
+            document.addEventListener('touchstart', e => startX = e.changedTouches[0].screenX);
+            document.addEventListener('touchend', e => {
+                if (startX - e.changedTouches[0].screenX > 50) closeMenu();
+            });
+
+            // LOGOUT Modal Functions
+            window.openLogoutModal = function() { document.getElementById('logoutModal').style.display = 'flex'; }
+            window.closeLogoutModal = function() { document.getElementById('logoutModal').style.display = 'none'; }
+            const logoutModal = document.getElementById('logoutModal');
+            if (logoutModal) window.addEventListener('click', (e) => {
+                if (e.target === logoutModal) closeLogoutModal();
+            });
+        });
+        
+        // Wishlist Specific Script (Demo Remove Function)
+        document.querySelectorAll('.btn-remove').forEach(button => {
+            button.addEventListener('click', (e) => {
+                if(confirm("Are you sure you want to remove this pet from your wishlist?")) {
+                     e.target.closest('.pet-card').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

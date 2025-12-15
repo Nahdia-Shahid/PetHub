@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Appointments</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="appointments.css">
+    <link rel="stylesheet" href="logout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <p>Are you sure you want to log out? You will be returned to the login screen.</p>
+            <div class="modal-actions">
+                <button onclick="closeLogoutModal()" class="btn-cancel">Cancel</button>
+                <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+            </div>
+        </div>
+    </div>
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+           <div class="mobile-close-btn" onclick="closeSidebar()">
+    <i class="fa-solid fa-circle-chevron-left"></i>
+</div>
+            
+            <div class="mobile-close-btn" onclick="closeSidebar()">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"class="active"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+               <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                 <li><a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="sidebar-logout">
+               <a href="#" onclick="openLogoutModal()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+</div>
+                <div class="welcome-msg">
+                    <h1>Appointments 🗓️</h1>
+                    <p>Track your upcoming vet visits and grooming sessions.</p>
+                </div>
+                <button class="add-pet-btn">+ Book Appointment</button>
+            </header>
+
+            <div class="section-wrapper">
+                <h2 class="section-heading">Upcoming Visits</h2>
+                
+                <div class="apt-card fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="date-box teal">
+                        <span class="day">12</span>
+                        <span class="month">OCT</span>
+                    </div>
+                    
+                    <div class="pet-thumb">
+                        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=200" alt="Buddy">
+                    </div>
+
+                    <div class="apt-info">
+                        <h3>Vaccination for Buddy</h3>
+                        <p><i class="fa-solid fa-user-doctor"></i> Dr. Sarah Smith (Vet Clinic)</p>
+                        <p class="time"><i class="fa-regular fa-clock"></i> 10:00 AM - 11:00 AM</p>
+                    </div>
+
+                    <div class="apt-status">
+                        <span class="badge confirmed">Confirmed</span>
+                        <button class="action-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                    </div>
+                </div>
+
+                <div class="apt-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="date-box orange">
+                        <span class="day">25</span>
+                        <span class="month">OCT</span>
+                    </div>
+                    
+                    <div class="pet-thumb">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200" alt="Luna">
+                    </div>
+
+                    <div class="apt-info">
+                        <h3>Grooming for Luna</h3>
+                        <p><i class="fa-solid fa-scissors"></i> Pet Salon & Spa</p>
+                        <p class="time"><i class="fa-regular fa-clock"></i> 02:00 PM - 03:00 PM</p>
+                    </div>
+
+                    <div class="apt-status">
+                        <span class="badge pending">Pending</span>
+                        <button class="action-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <h2 class="section-heading">Past History</h2>
+
+                <div class="apt-card past fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="date-box grey">
+                        <span class="day">05</span>
+                        <span class="month">SEP</span>
+                    </div>
+                    
+                    <div class="pet-thumb">
+                        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=200" alt="Max">
+                    </div>
+
+                    <div class="apt-info">
+                        <h3>General Checkup for Max</h3>
+                        <p><i class="fa-solid fa-user-doctor"></i> Dr. Ali Khan</p>
+                        <p class="time">Completed</p>
+                    </div>
+
+                    <div class="apt-status">
+                        <span class="badge completed">Completed</span>
+                        <button class="action-btn">View Report</button>
+                    </div>
+                </div>
+
+                <div class="apt-card past fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="date-box grey">
+                        <span class="day">20</span>
+                        <span class="month">AUG</span>
+                    </div>
+                    
+                    <div class="pet-thumb">
+                        <img src="https://images.pexels.com/photos/372166/pexels-photo-372166.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Oreo">
+                    </div>
+
+                    <div class="apt-info">
+                        <h3>Dental Cleaning for Oreo</h3>
+                        <p><i class="fa-solid fa-hospital"></i> City Vet Hospital</p>
+                        <p class="time">Completed</p>
+                    </div>
+
+                    <div class="apt-status">
+                        <span class="badge completed">Completed</span>
+                        <button class="action-btn">View Report</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+    <div class="modal-overlay" id="bookAptModal">
+        <div class="modal-card">
+            
+            <div id="aptFormSection">
+                <div class="modal-header">
+                    <h2>Book Appointment 🗓️</h2>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                
+                <form id="newAptForm">
+                    <div class="form-group">
+                        <label>Select Pet</label>
+                        <select required>
+                            <option value="" disabled selected>Choose your pet...</option>
+                            <option>Buddy (Dog)</option>
+                            <option>Luna (Cat)</option>
+                            <option>Oreo (Rabbit)</option>
+                            <option>Kiwi (Parrot)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Service Type</label>
+                        <select required>
+                            <option>General Checkup</option>
+                            <option>Vaccination</option>
+                            <option>Grooming / Spa</option>
+                            <option>Surgery</option>
+                            <option>Dental Cleaning</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vet / Clinic Name</label>
+                        <input type="text" placeholder="e.g. Dr. Sarah Smith" required>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn-save">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="aptSuccessMessage" style="display: none; text-align: center; padding: 20px;">
+                <div class="success-icon-container">
+                    <i class="fa-regular fa-calendar-check" style="font-size: 60px; color: #4ADE80;"></i>
+                </div>
+                <h2 style="margin-top: 15px; color: #333;">Booking Confirmed! 🎉</h2>
+                <p style="color: #666; margin-top: 5px;">We have scheduled your appointment.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('bookAptModal');
+        const bookBtn = document.querySelector('.add-pet-btn'); // Using the + button class
+        const formSection = document.getElementById('aptFormSection');
+        const successMessage = document.getElementById('aptSuccessMessage');
+        const form = document.getElementById('newAptForm');
+
+        // Open Modal
+        bookBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+            formSection.style.display = 'block';
+            successMessage.style.display = 'none';
+            form.reset();
+        });
+
+        // Close Modal Function
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Handle Form Submit
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Hide Form & Show Success
+            formSection.style.display = 'none';
+            successMessage.style.display = 'block';
+
+            // Auto Close after 2 seconds
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        });
+
+        // Close if clicked outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+   <script>
+        // 1.To open sidebar
+        window.toggleSidebar = function() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+        }
+
+        // 2.To close sidebar (Global)
+        window.closeSidebar = function() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+
+        // 3. Auto-Close on Links 
+        document.addEventListener("DOMContentLoaded", function() {
+            const links = document.querySelectorAll(".sidebar a"); // select all links 
+            
+            links.forEach(link => {
+                link.addEventListener("click", () => {
+                    closeSidebar(); //close link when it clicks 
+                });
+            });
+        });
+
+    
+function openLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'flex';
+}
+
+function closeLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'none';
+}
+
+const logoutModal = document.getElementById('logoutModal');
+if (logoutModal) {
+    window.addEventListener('click', (e) => {
+        if (e.target === logoutModal) {
+            closeLogoutModal();
+        }
+    });
+}
+    </script>
+</body>
+</html>

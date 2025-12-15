@@ -1,0 +1,99 @@
+/* =========================================
+   LOGOUT CONFIRMATION MODAL STYLES (Fixed Z-Index)
+   ========================================= */
+
+/* --- CRITICAL FIX: Modal Overlay --- */
+.modal-overlay {
+    position: fixed; /* fix on screen*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Darker, slightly blurred backdrop */
+    z-index: 10000 !important; /* Fix: most highest z-index */
+    display: none; /* Initially hidden */
+    align-items: center; /* Centering the card */
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    transition: opacity 0.2s;
+}
+/* --- END CRITICAL FIX --- */
+
+.logout-card {
+    background: white;
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    animation: fadeIn 0.3s ease;
+}
+
+.logout-card h2 {
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.logout-card p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Red Confirm Button */
+.btn-confirm {
+    background: #FF5252; 
+    color: white;
+    flex: 1;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-align: center;
+    font-weight: 600;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Grey Cancel Button */
+.btn-cancel {
+    background: #ECEFF1;
+    color: #333;
+    flex: 1;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-confirm:hover { background: #CC0000; transform: translateY(-1px); }
+.btn-cancel:hover { background: #CBD5E1; }
+
+/* Animation for smooth appearance */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.form-box.Register .animation {
+    transform: translateX(120%);
+    transition: .7s ease;
+    opacity: 0;
+    filter: blur(10px);
+}
+
+.container.active .animation {
+    transform: translateX(0%);
+    opacity: 1;
+    transition-delay:
+        calc(.1s * var(--li));
+}

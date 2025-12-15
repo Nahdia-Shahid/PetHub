@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page-body">
+
+    <a href="index.html" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="login-container fade-in-up">
+        
+        <div class="login-header">
+            <div class="login-logo">
+                <img src="website logo.png" alt="PetHub Logo">
+            </div>
+            <h1 class="logo-text">Pet<span>Hub</span></h1>
+        </div>
+
+        <div class="welcome-text">
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your dashboard</p>
+        </div>
+
+        <div class="login-card">
+            <form action="#">
+                <div class="input-group">
+                    <label>Email or Username</label>
+                    <input type="text" placeholder="name@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="......" required>
+                </div>
+                <button type="submit" class="full-width-btn">Log In</button>
+                <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+                <div class="signup-link">
+    Don't have an account? <a href="signup.html">Sign Up</a>
+</div>
+            </form>
+        </div>
+
+    </div>
+<script>
+        // 1. to open sidevar (Global)
+        window.toggleSidebar = function() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+        }
+
+        // 2. to close sidebar (Global)
+        window.closeSidebar = function() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+
+        // 3. Auto-Close on Links 
+        document.addEventListener("DOMContentLoaded", function() {
+            const links = document.querySelectorAll(".sidebar a"); // Select all links 
+            
+            links.forEach(link => {
+                link.addEventListener("click", () => {
+                    closeSidebar();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

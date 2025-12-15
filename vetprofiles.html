@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHub - Vet Profiles</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vetprofiles.css">
+    <link rel="stylesheet" href="appointments.css">
+    <link rel="stylesheet" href="logout.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card logout-card">
+            <h2>Log Out Confirmation 🚪</h2>
+            <a href="login.html" class="btn-confirm">Yes, Log Me Out</a>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+           <div class="mobile-close-btn" onclick="closeSidebar()">
+    <i class="fa-solid fa-circle-chevron-left"></i>
+</div>
+            
+            <div class="mobile-close-btn" onclick="closeSidebar()">
+                <i class="fa-solid fa-circle-chevron-left"></i>
+            </div>
+
+            <div class="sidebar-logo">
+                <img src="website logo.png" alt="PetHub" style="width: 40px; height: auto;">
+                <h2>Pet<span>Hub</span></h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="mypets.html"><i class="fa-solid fa-paw"></i> My Pets</a></li>
+                <li><a href="health.html"><i class="fa-solid fa-calculator"></i> Health Tools</a></li>
+                <li><a href="appointments.html"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="vetprofiles.html"class="active"><i class="fa-solid fa-user-doctor"></i> Vet Profiles</a></li>
+              <li><a href="shop.html"><i class="fa-solid fa-shop"></i> Shop</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                 <li><a href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+            </ul>
+
+            <a href="index.html" class="sidebar-back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="sidebar-logout">
+                <a href="#" onclick="openLogoutModal()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="menu-btn" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+</div>
+                <div class="welcome-msg">
+                    <h1>Find a Veterinarian 🩺</h1>
+                    <p>Connect with the best pet specialists near you.</p>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search Doctor...">
+                </div>
+            </header>
+
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterVets('all')">All</button>
+                <button class="filter-btn" onclick="filterVets('surgeon')">Surgeon</button>
+                <button class="filter-btn" onclick="filterVets('dentist')">Dentist</button>
+                <button class="filter-btn" onclick="filterVets('general')">General</button>
+                <button class="filter-btn" onclick="filterVets('nutrition')">Nutrition</button>
+            </div>
+
+            <div class="vet-grid">
+                
+                <div class="vet-card fade-in-up" data-category="surgeon">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status available">Available</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. Sarah Smith</h3>
+                        <p class="speciality">Senior Surgeon</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 4.9 (120 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$50</strong></p> 
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> City Vet Clinic</p>
+                        <button class="book-btn" onclick="openBookingModal('Dr. Sarah Smith')">Book Appointment</button>
+                    </div>
+                </div>
+
+                <div class="vet-card fade-in-up" data-category="general">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status busy">Busy</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. Ali Khan</h3>
+                        <p class="speciality">General Physician</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 4.8 (95 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$30</strong></p>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Pet Care Center</p>
+                        <button class="book-btn" onclick="openBookingModal('Dr. Ali Khan')">Book Appointment</button>
+                    </div>
+                </div>
+
+                <div class="vet-card fade-in-up" data-category="general">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/6234634/pexels-photo-6234634.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status available">Available</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. Emily Rose</h3>
+                        <p class="speciality">Dermatologist</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 5.0 (200 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$45</strong></p>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Happy Paws Clinic</p>
+                        <button class="book-btn" onclick="openBookingModal('Dr. Emily Rose')">Book Appointment</button>
+                    </div>
+                </div>
+
+                <div class="vet-card fade-in-up" data-category="dentist">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/5327656/pexels-photo-5327656.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status available">Available</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. Mark Wilson</h3>
+                        <p class="speciality">Dentist</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 4.7 (80 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$40</strong></p>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Smile Vet Care</p>
+                        <button class="book-btn" onclick="openBookingModal('Dr. Mark Wilson')">Book Appointment</button>
+                    </div>
+                </div>
+
+                <div class="vet-card fade-in-up" data-category="nutrition">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/8460157/pexels-photo-8460157.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status offline">Offline</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. Jessica Lee</h3>
+                        <p class="speciality">Nutritionist</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 4.9 (150 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$35</strong></p>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Healthy Pets Hub</p>
+                        <button class="book-btn" disabled style="background:#ccc; cursor:not-allowed;">Unavailable</button>
+                    </div>
+                </div>
+
+                <div class="vet-card fade-in-up" data-category="surgeon">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/6235228/pexels-photo-6235228.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status available">Available</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. David Kim</h3>
+                        <p class="speciality">Orthopedic</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 4.8 (110 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$60</strong></p>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Central Vet Hospital</p>
+                        <button class="book-btn" onclick="openBookingModal('Dr. David Kim')">Book Appointment</button>
+                    </div>
+                </div>
+
+                <div class="vet-card fade-in-up" data-category="general">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status available">Available</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. Olivia Brown</h3>
+                        <p class="speciality">Exotic Pet Specialist</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 4.9 (90 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$55</strong></p>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Safari Vet Care</p>
+                        <button class="book-btn" onclick="openBookingModal('Dr. Olivia Brown')">Book Appointment</button>
+                    </div>
+                </div>
+
+                <div class="vet-card fade-in-up" data-category="surgeon">
+                    <div class="vet-header">
+                        <img src="https://images.pexels.com/photos/5327921/pexels-photo-5327921.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Doctor">
+                        <span class="status busy">Busy</span>
+                    </div>
+                    <div class="vet-info">
+                        <h3>Dr. James White</h3>
+                        <p class="speciality">Cardiologist</p>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i> 5.0 (210 Reviews)
+                        </div>
+                        <p class="fee">Consultation: <strong>$70</strong></p>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Heart & Paws Clinic</p>
+                        <button class="book-btn" onclick="openBookingModal('Dr. James White')">Book Appointment</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="bookAptModal">
+        <div class="modal-card">
+            <div id="aptFormSection">
+                <div class="modal-header">
+                    <h2>Book Appointment 🗓️</h2>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                <form id="newAptForm">
+                    <div class="form-group">
+                        <label>Doctor</label>
+                        <input type="text" id="doctorNameInput" readonly style="background: #f9f9f9;">
+                    </div>
+                    <div class="form-group">
+                        <label>Select Pet</label>
+                        <select required>
+                            <option>Buddy (Dog)</option>
+                            <option>Luna (Cat)</option>
+                            <option>Oreo (Rabbit)</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" required>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn-save">Confirm</button>
+                    </div>
+                </form>
+            </div>
+            <div id="aptSuccessMessage" style="display: none; text-align: center; padding: 20px;">
+                <div class="success-icon-container">
+                    <i class="fa-regular fa-calendar-check" style="font-size: 60px; color: #4ADE80;"></i>
+                </div>
+                <h2 style="margin-top: 15px; color: #333;">Booking Confirmed! 🎉</h2>
+                <p style="color: #666; margin-top: 5px;">We have scheduled your visit.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- FILTER FUNCTIONALITY ---
+        function filterVets(category) {
+            const cards = document.querySelectorAll('.vet-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Button Active State
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === category || (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Show/Hide Cards
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in-up'); // Re-trigger animation
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- MODAL FUNCTIONALITY ---
+        const modal = document.getElementById('bookAptModal');
+        const formSection = document.getElementById('aptFormSection');
+        const successMessage = document.getElementById('aptSuccessMessage');
+        const doctorInput = document.getElementById('doctorNameInput');
+
+        function openBookingModal(doctorName) {
+            modal.style.display = 'flex';
+            formSection.style.display = 'block';
+            successMessage.style.display = 'none';
+            doctorInput.value = doctorName;
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        document.getElementById('newAptForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            formSection.style.display = 'none';
+            successMessage.style.display = 'block';
+            setTimeout(closeModal, 2000);
+        });
+
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+        }
+    </script>
+  <script>
+       
+        window.toggleSidebar = function() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+        }
+
+        
+        window.closeSidebar = function() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+
+       
+        document.addEventListener("DOMContentLoaded", function() {
+            const links = document.querySelectorAll(".sidebar a"); 
+            
+            links.forEach(link => {
+                link.addEventListener("click", () => {
+                    closeSidebar(); 
+                });
+            });
+        });
+
+       
+function openLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'flex';
+}
+
+function closeLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'none';
+}
+
+
+const logoutModal = document.getElementById('logoutModal');
+if (logoutModal) {
+    window.addEventListener('click', (e) => {
+        if (e.target === logoutModal) {
+            closeLogoutModal();
+        }
+    });
+}
+    </script>
+</body>
+</html>
